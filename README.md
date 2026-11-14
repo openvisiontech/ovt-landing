@@ -1,45 +1,82 @@
-ulisdk: The Robotic Nervous System for Agentic AI
-ulisdk is a high-performance middleware designed to bridge the gap between physical robotic infrastructures and Agentic AI ecosystems. Moving beyond generic protocols, ulisdk implements a Skills-Based architecture, allowing assets to export their identity, telemetry, and functional capabilities as semantically-rich markdown context strings.
+# Open Vision Technology, LLC (`ovt-landing`)
 
-🚀 Key Features
-Agent Skills Framework: Robotic functions are exported as "Skills" with detailed markdown descriptions, enabling LLMs to reason over tool-calling parameters and mission logic.
+Official corporate and product presenter website for **Open Vision Technology, LLC**, built with **React 19**, **Vite**, **Tailwind CSS v4**, **Framer Motion**, and **Lucide Icons**.
 
-Unified Link Interface (ULI): A hardened interface for secure asset discovery, data exportation, and remote execution.
+`ovt-landing` serves as the unified product showcase introducing Open Vision Technology's two flagship Physical AI products and guiding visitors to explore each product portal in depth:
 
-A2UI Framework: Native Dart-FFI integration for the Flutter ecosystem, allowing AI Agents to drive real-time user interfaces with zero-copy overhead.
+1. **Uli SDK (`https://www.ulisdk.com`)** — Universal Robotics & Agentic AI Software Backbone
+2. **Uli Kaya (`https://www.ulikaya.com`)** — Embodied Gemma 4 Product Concierge & Autonomous Robotic Soccer Platform
 
-Granular Governance: Baked-in support for App Access Privileges (Operator/Maintainer) and Data Access Tiers (Classified/Controlled/Unclassified).
+---
 
-Hardware Agnostic: Proven on the Uli Kaya 3-wheel platform and extensible to any sensor or actuator fleet.
+## 🌟 Page Structure & Highlights
 
-🔍 Autonomous Discovery & Context
-The Uli SDK enables assets to self-describe via the Discovery Service. When an AI Agent queries the SDK, it receives three layers of markdown context:
+- **Dual-Product Presenter Hero (`src/components/Hero.jsx`)**
+  - Introduces Open Vision Technology's mission (*"Where Physical Robotics Meets Agentic AI"*) and presents interactive visual teaser cards for both **Uli SDK** and **Uli Kaya** side by side with custom animated SVG vector art.
+  - Includes built-in modal readers and PDF downloads for the **OVT Technical Whitepaper** (`public/technical_whitepaper.md` / `.pdf`) and **Corporate Capability Statement** (`public/capability_statement.md` / `.pdf`).
+  - Bottom trust strip highlighting **SBA Certified WOSB / EDWOSB**, **ROS 2 & NVIDIA Isaac ROS**, and **DoD MOSA Compliant** architecture.
 
-Asset Context: Identity (URI), Subsystem ID, physical Pose, and Access Privileges.
+- **Product Spotlight 01 — Uli SDK (`src/components/UliSdkSpotlight.jsx`)**
+  - Highlights the 3 core engineering pillars with custom SVG illustrations (`src/components/OvtVectorArt.jsx`):
+    1. *One Controller, Any Asset & Seamless Human ↔ AI Handover*
+    2. *Cross-Domain Intelligence, Knowledge Graph & Dynamic UI* — Knowledge Graph synthesized from exported Markdown context (`identity`, `capabilities`, `telemetries`, `digital resources`, and `health status`), cross-domain sharing (`topics`, `streams`, `MCP`, `CoT`), and native Dart-FFI Flutter A2UI widgets.
+    3. *Zero-Config Mesh, Certificate-Based Security & Redundant E-Stop* — Certificate validation before access, segregation of information into `Classified`, `Controlled`, and `Unclassified` tiers based on client certificates, and redundant multi-path E-Stop safety.
+  - Highlights **NVIDIA JetPack 7.2 (Orin / DGX) & JetPack 6.2 (Orin)** readiness and previews the full engineering documentation suite available on `https://www.ulisdk.com` (*Introduction to Uli SDK*, *User's Guide & Workflows*, *Security, Safety & Reliability*, *Core Services & Messages References*, and *Core Client Services & Messages References*).
 
-Agent Skills Context: Functional capabilities, configuration requirements, and periodic control parameters.
+- **Product Spotlight 02 — Uli Kaya (`src/components/UliKayaSpotlight.jsx`)**
+  - Showcases the dual NVIDIA Jetson Orin Nano holonomic robot (`public/uli-kaya.png`) across 3 high-impact real-world benefits:
+    1. *Onboard Gemma 4 Customer Concierge & Brand Ambassador* (100% offline product RAG, 360° acoustic localization, expressive mechanical eyes)
+    2. *Autonomous Robotic Soccer & Dynamic 60 FPS Target Tracking* (3-wheel holonomic drive + front kicker)
+    3. *Living Reference Showcase for Uli SDK + NVIDIA Isaac ROS* (2-node Uli SDK subsystem)
+  - Direct portal CTAs to `https://www.ulikaya.com` (including its interactive Gemma 4 & Robo-Soccer web playground).
 
-Data Topic Context: Telemetry structure, data semantics, and associated Flutter UI Widgets for A2UI.
+- **Unified Ecosystem Architecture (`src/components/EcosystemSection.jsx`)**
+  - Wide custom SVG diagram (`EcosystemSynergyArt` in `src/components/OvtVectorArt.jsx`) illustrating how the Uli SDK mesh connects Operator C2, Agentic AI/LLMs, and Flutter A2UI to both **Uli Kaya** and customer multi-domain fleets (UAVs, UGVs, manipulators, and sensors).
+  - Side-by-side product chooser cards explaining how **Uli SDK** replaces legacy defense protocols (`JAUS` and `AS4`) and connects `ROS 2 / Isaac ROS` nodes, peer-to-peer telemetry, and LLM agents into a single zero-trust mesh, while **Uli Kaya** delivers an embodied AI robot ready to engage and perform.
 
-🔒 Access Procedure
-The ulisdk source code is proprietary and not available for public download. To ensure security and compliance with defense standards, access is granted to approved organizations following a vetting process.
+- **Defense & Federal Credentials (`src/FederalSection.jsx`)**
+  - Highlights U.S. DoD Programs of Record (PoR) engineering heritage, **DoD MOSA Compliance**, **Zero-Trust Tactical Edge** (certificate validation before access and `Classified` / `Controlled` / `Unclassified` segregation by client certificate), **Low-SWaP Edge Optimization** (`NVIDIA Jetson Orin & DGX`), and **Streamlined Federal Contracting** (**SBA Certified WOSB & EDWOSB**, CAGE Code `18NH2`, UEI `U6GJVDKFSYG1`, NAICS `541511, 541715, 334511`).
 
-To Request Access:
-Visit openvisiontech.com/#contact.
+- **Partner & Contact Form (`src/ContactSection.jsx`)**
+  - Pairs direct portal links (`ulisdk.com` and `ulikaya.com`) with an integrated contact inquiry form for Federal/Defense entities, Commercial partners, and Research institutions.
 
-Complete the Request SDK Access form, including your GitHub handle and organization credentials.
+---
 
-Our team will review your application for access to the private repository.
+## 🛠️ Getting Started
 
-🏛 Federal & Defense
-Open Vision Technology is a registered federal contractor.
+### Prerequisites
+- **Node.js**: v20+ or v22+ (e.g., NVM `v22.21.0`)
+- **npm**: v10+
 
-CAGE Code: [YOUR_CODE]
+### Install Dependencies
+```bash
+cd /home/ovt/develop/node_dev/ovt-landing
+npm install
+```
 
-UEI: [YOUR_UEI]
+### Run Development Server
+```bash
+npm run dev
+```
 
-Compliance: MOSA (Modular Open Systems Approach) principles for JADC2 and autonomous operations.
+### Lint & Build for Production
+```bash
+npm run lint
+npm run build
+npm run preview
+```
 
-📄 License & Contact
-This software is licensed under a Proprietary Commercial License.
-Inquiries: genshianglin@gmail.com | gen@openvisiontech.com
+---
+
+## 📁 Key Project Files
+
+- `src/App.jsx` — Main page layout assembling all sections
+- `src/components/Navbar.jsx` — Sticky navigation bar with direct product portals (`ulisdk.com` & `ulikaya.com`)
+- `src/components/Hero.jsx` — Corporate headline, dual flagship product cards, and Whitepaper / Capability Statement reader modal
+- `src/components/OvtVectorArt.jsx` — 6 custom animated SVG illustrations (`HeroUliSdkArt`, `HeroUliKayaArt`, `SdkTeaserControlArt`, `SdkTeaserIntelArt`, `SdkTeaserTrustArt`, `EcosystemSynergyArt`)
+- `src/components/UliSdkSpotlight.jsx` — Uli SDK product showcase section
+- `src/components/UliKayaSpotlight.jsx` — Uli Kaya product showcase section
+- `src/components/EcosystemSection.jsx` — Uli SDK + Uli Kaya synergy diagram and product selector
+- `src/FederalSection.jsx` — DoD heritage, SBA WOSB/EDWOSB credentials, and procurement data
+- `src/ContactSection.jsx` — Partner inquiry form and direct product portal links
+- `src/components/Footer.jsx` — Clean corporate footer with CAGE, UEI, and SBA certifications
