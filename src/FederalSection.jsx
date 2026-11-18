@@ -6,7 +6,6 @@ import {
   Award,
   FileText,
   X,
-  Download,
 } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import { motion } from 'framer-motion';
@@ -144,23 +143,15 @@ const FederalSection = () => {
                 />
               </div>
 
-              {/* Capability Statement Actions */}
-              <div className="flex flex-col sm:flex-row gap-3 pt-2">
+              {/* Capability Statement Action */}
+              <div className="pt-2">
                 <button
                   onClick={handleOpenCapability}
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs sm:text-sm border border-white/15 transition cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs sm:text-sm border border-white/15 transition cursor-pointer"
                 >
                   <FileText className="w-4 h-4 text-secondary" />
                   View Capability Statement
                 </button>
-                <a
-                  href="/capability_statement.pdf"
-                  download="OVT_Capability_Statement.pdf"
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-secondary hover:bg-secondary/90 text-white font-bold text-xs sm:text-sm transition"
-                >
-                  <Download className="w-4 h-4" />
-                  PDF
-                </a>
               </div>
             </div>
           </div>
@@ -184,16 +175,9 @@ const FederalSection = () => {
                 <h3 className="text-lg font-bold">Corporate Capability Statement</h3>
               </div>
               <div className="flex items-center gap-2">
-                <a
-                  href="/capability_statement.pdf"
-                  download="OVT_Capability_Statement.pdf"
-                  className="flex items-center gap-2 text-sm font-semibold bg-secondary hover:opacity-90 text-white px-4 py-2 rounded-lg transition"
-                >
-                  <Download size={16} /> Download PDF
-                </a>
                 <button
                   onClick={() => setShowCapabilityStatement(false)}
-                  className="text-gray-500 hover:text-primary transition p-2 hover:bg-gray-200 rounded-full cursor-pointer ml-2"
+                  className="text-gray-500 hover:text-primary transition p-2 hover:bg-gray-200 rounded-full cursor-pointer"
                   aria-label="Close"
                 >
                   <X size={20} />
