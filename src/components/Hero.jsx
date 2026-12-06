@@ -8,6 +8,7 @@ import {
   FileText,
   Award,
   X,
+  Download,
   CheckCircle2,
   Sparkles,
   ShieldCheck,
@@ -298,6 +299,22 @@ export default function Hero() {
                 )}
               </div>
               <div className="flex items-center gap-3">
+                <a
+                  href={
+                    activeDoc === 'whitepaper'
+                      ? '/technical_whitepaper.pdf'
+                      : '/capability_statement.pdf'
+                  }
+                  download={
+                    activeDoc === 'whitepaper'
+                      ? 'OVT_Technical_Whitepaper.pdf'
+                      : 'OVT_Capability_Statement.pdf'
+                  }
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-secondary/10 hover:bg-secondary/20 text-secondary font-semibold text-sm transition-colors"
+                >
+                  <Download className="w-4 h-4" />
+                  Download PDF
+                </a>
                 <button
                   onClick={() => setActiveDoc(null)}
                   className="p-1.5 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors cursor-pointer"

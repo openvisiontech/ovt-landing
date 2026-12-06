@@ -8,7 +8,7 @@
 
 **Open Vision Technology, LLC (OVT)** delivers production-ready software infrastructure and embodied Physical AI platforms that turn isolated drones, ground vehicles, manipulators, tactical sensors, operator stations, and AI agents into unified, collaborative teams.
 
-Our flagship software product, **Uli (Unified Link Interface) SDK**, eliminates the need for defense and commercial engineering teams to build complex, non-differentiating middleware plumbing from scratch. By providing a self-configuring, **DoD MOSA-compliant** software backbone with built-in discovery, certificate-based Zero-Trust access governance, redundant safety, and an AI Knowledge Layer, **Uli SDK** enables customers to **shorten development lifecycles, reduce integration and field risk, eliminate vendor lock-in, and deploy human-machine teaming at the tactical edge**.
+Our flagship software product, **Uli (Unified Link Interface) SDK**, eliminates the need for defense and commercial engineering teams to build complex, non-differentiating middleware plumbing from scratch. By providing a self-configuring, **DoD MOSA-compliant** software backbone with radio-adaptive payload transport, unified discovery, Behavior Tree mission control, certificate-based Zero-Trust access governance, redundant safety, and an AI Knowledge Layer, **Uli SDK** enables customers to **shorten development lifecycles, reduce integration and field risk, eliminate vendor lock-in, and deploy human-machine teaming at the tactical edge**.
 
 ---
 
@@ -18,25 +18,33 @@ Our flagship software product, **Uli (Unified Link Interface) SDK**, eliminates 
   * **Customer Benefit:** Deploy new unmanned vehicles, payloads, operator units, or AI compute nodes into active missions at runtime without manual IP tables or network re-engineering.
   * **Uli SDK Technology:** Organizes assets into a 3-tier hierarchy (**Subsystem → Node → Component**) with DHCP-like dynamic ID allocation (`Id Allocator` & `Subsystem Manager`), self-learning message routing (`Node Manager`), logical network partitions, and high-performance **Cap'n Proto** serialization over local sockets, UDP unicast, and UDP multicast.
 
+* **Reliable Rich-Media & AI Tensor Delivery Across Tactical Radios:**
+  * **Customer Benefit:** Transmit heavy visual, spatial, and machine-learning payloads reliably across both fast internal vehicle networks and bandwidth-constrained tactical mesh or satcom radios without custom packetization code.
+  * **Uli SDK Technology:** **Radio-Adaptive Large-Payload Transport** automatically fragments and reassembles multi-buffer binary payloads—including **images**, **video/audio clips**, **3D/AI models**, and **multi-dimensional tensors**—into MTU-safe (`1400`-byte) UDP packages (`PackageAssembler`), with reassembly windows tuned independently for intra-subsystem and inter-subsystem links across `LAN`, `BR_MESH`, `MR_MESH`, and `LR_MESH` profiles.
+
 * **One Controller for Any Asset & Seamless Human ↔ AI Handover:**
   * **Customer Benefit:** Operate heterogeneous multi-vendor fleets from a single universal operator station and transfer mission authority smoothly between human operators and onboard/remote AI agents without command conflicts.
   * **Uli SDK Technology:** Enforces certificate-authenticated **Exclusive Control** (`Operator`, `Maintainer`, `Administrator`) over subsystems and commandable **Agents**, with authority-based preemption (levels 1–255) and standardized parameter/configuration schemas.
+
+* **Runtime Mission Control Over Behavior Trees & Autonomous Task Planners:**
+  * **Customer Benefit:** Execute, pause, resume, or abort complex autonomous ground navigation, aerial flight, and robotic manipulation tasks in real time without building custom autonomy bridges.
+  * **Uli SDK Technology:** Interfaces Uli SDK **Agents** directly with **Behavior Tree** and task-planning frameworks—including **Nav2**, **Aerostack2**, and **MoveIt Pro / MoveIt 2**—with built-in **`Pause`**, **`Resume`**, and **`Cancel`** commands for runtime mission control.
 
 * **Turnkey AI Agent Grounding via a Live Knowledge Graph:**
   * **Customer Benefit:** Empower LLM and Agentic AI frameworks to autonomously reason across the fleet, select capable and healthy assets, generate valid mission commands, and maintain accurate situational state estimation without brittle custom glue code.
   * **Uli SDK Technology:** Unified discovery services automatically export semantically rich **Markdown context** covering asset identity, functional capabilities, telemetries, digital resources, and health status—synthesizing a live **Knowledge Graph-driven Context Layer** alongside shared **MCP (Model Context Protocol)** servers.
 
-* **Shared Multi-Domain Situational Awareness (Telemetry, Streams & CoT Events):**
+* **Shared Multi-Domain Situational Awareness (Telemetry, Digital Resources & CoT Events):**
   * **Customer Benefit:** Give operators, data loggers, and multimodal AI agents simultaneous, real-time visibility across air, ground, and industrial domains while protecting sensitive mission data.
-  * **Uli SDK Technology:** Combines non-exclusive publish-subscribe **Data Topics** (`Data Topic Discovery`), shared **Digital Resources** (live audio/video streams, web endpoints, MCP servers via `Resource Discovery`), and **Cursor-on-Target (CoT)** event broadcasting (**When**, **Where**, **What** with embedded images and 3D/AI models via `Event Broadcaster`).
+  * **Uli SDK Technology:** Combines non-exclusive publish-subscribe **Data Topics** (`Data Topic Discovery`), shared **Digital Resources** (live audio/video streams, web endpoints, and MCP servers via `Resource Discovery`), and **Cursor-on-Target (CoT)** event broadcasting (**When**, **Where**, **What** with embedded **images**, **video/audio clips**, **3D/AI models**, and **multi-dimensional tensors** via `Event Broadcaster`).
 
-* **Dynamic Operator Interfaces without Custom UI Rewrites (Flutter A2UI):**
-  * **Customer Benefit:** Automatically present operators with tailored visualizations and interactive controls for any newly discovered robot or payload without building bespoke ground control software for each platform.
-  * **Uli SDK Technology:** Native **Dart-FFI** bindings bridge Uli SDK's C++ core directly to **Flutter**, using embedded context metadata to dynamically render live video, 3D point clouds, occupancy grids, and agent configuration widgets (**Agent-to-UI / A2UI**).
+* **Dynamic Operator Interfaces & Turnkey ROS 2 / AI Ecosystem Integration:**
+  * **Customer Benefit:** Automatically present operators with tailored visualizations and controls for any newly discovered robot or payload while integrating effortlessly with existing robotics and simulation stacks.
+  * **Uli SDK Technology:** Auto-generates **Python** and native **Dart-FFI** bindings for out-of-the-box integration with **ROS 2**, **NVIDIA Isaac ROS**, **AI Agents**, **Simulations**, and **Flutter A2UI**—using embedded context metadata to dynamically render live video, 3D point clouds, occupancy grids, and agent controls.
 
-* **Mission-Grade Zero-Trust Security, Redundant Safety & Lifecycle Reliability:**
-  * **Customer Benefit:** Protect high-value physical assets and sensitive intelligence in contested or safety-critical environments with deterministic fault recovery and no single point of failure.
-  * **Uli SDK Technology:** Enforces **certificate validation before access** and strict separation between Exclusive Control Access and Shared Data Access—**segregating information into `Classified`, `Controlled`, and `Unclassified` tiers** based on client certificates. Protects operations via redundant multi-path **Emergency Stop (E-Stop)** propagation (`Safety Client`, `Safety`, `Subsystem State Client`) and a **Two-Tiered Reliability** architecture (`Subsystem State` + module `Lifecycle Management`).
+* **Vendor-Neutral MOSA Modularity, Zero-Trust Security & Redundant Safety:**
+  * **Customer Benefit:** Eliminate vendor lock-in with swappable capabilities while protecting high-value physical assets and sensitive intelligence in contested or safety-critical environments with no single point of failure.
+  * **Uli SDK Technology:** Adheres to the **DoD Modular Open Systems Approach (MOSA)** via formal state-machine services (`Service Register` & `Status Reporter`). Enforces **certificate validation before access**—segregating shared data into **`Classified`**, **`Controlled`**, and **`Unclassified`** tiers based on client certificates—paired with redundant multi-path **Emergency Stop (E-Stop)** propagation (`Safety Client`, `Safety`, `Subsystem State Client`) and **Two-Tiered Lifecycle Reliability**.
 
 ---
 
@@ -44,7 +52,7 @@ Our flagship software product, **Uli (Unified Link Interface) SDK**, eliminates 
 
 * **40%+ Faster Multi-Domain Integration:** Automated code generation (C++, Python, and Dart-FFI bindings), mandatory self-describing services (`Service Register` and `Status Reporter`), and cross-platform **Bazel** builds drastically reduce onboarding time for new sensors, payloads, and robotic platforms.
 * **True DoD MOSA Alignment & Legacy Protocol Replacement:** Replaces brittle, heavyweight legacy defense protocols (such as `SAE AS4 / JAUS`) with a modern, modular state-machine service architecture that prevents vendor lock-in and simplifies capability upgrades.
-* **Out-of-the-Box ROS 2, NVIDIA Isaac ROS & Edge AI Interoperability:** Seamlessly bridges **ROS / ROS 2**, **NVIDIA Isaac ROS**, **AeroStack2**, **Physical AI**, **Simulations**, and **ReAct / MCP Agents** across **NVIDIA JetPack 7.2** (Jetson Orin Nano/NX, Thor, DGX), **JetPack 6.2** (Jetson Orin Nano/NX, AGX), and `x86_64` Linux hosts.
+* **Out-of-the-Box ROS 2, Autonomy Planners & Edge AI Interoperability:** Seamlessly bridges **ROS / ROS 2**, **NVIDIA Isaac ROS**, **Nav2**, **Aerostack2**, **MoveIt Pro / MoveIt 2**, **Physical AI**, **Simulations**, and **ReAct / MCP Agents** across **NVIDIA JetPack 7.2** (Jetson Orin Nano/NX, Thor), **JetPack 6.2** (Jetson Orin Nano/NX, AGX), and `x86_64` Linux hosts.
 * **Streamlined Federal Procurement:** As an SBA-certified **EDWOSB** and **WOSB**, Open Vision Technology offers federal agencies and defense primes agile set-aside and sole-source contracting pathways.
 
 ---

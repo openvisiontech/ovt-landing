@@ -6,6 +6,7 @@ import {
   Award,
   FileText,
   X,
+  Download,
 } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import { motion } from 'framer-motion';
@@ -175,6 +176,13 @@ const FederalSection = () => {
                 <h3 className="text-lg font-bold">Corporate Capability Statement</h3>
               </div>
               <div className="flex items-center gap-2">
+                <a
+                  href="/capability_statement.pdf"
+                  download="OVT_Capability_Statement.pdf"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-secondary/10 hover:bg-secondary/20 text-secondary font-semibold text-sm transition-colors"
+                >
+                  <Download size={16} /> Download PDF
+                </a>
                 <button
                   onClick={() => setShowCapabilityStatement(false)}
                   className="text-gray-500 hover:text-primary transition p-2 hover:bg-gray-200 rounded-full cursor-pointer"

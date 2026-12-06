@@ -13,19 +13,20 @@ Modern autonomous operations require heterogeneous physical assets—**drones, a
 
 **Uli (Unified Link Interface) SDK** eliminates this bottleneck. Uli SDK is a production-ready suite of software libraries that implements a modular, runtime-adaptive software architecture connecting physical robotic assets, human operators, and modern Agentic AI ecosystems.
 
-By providing turnkey libraries for **self-configuring infrastructure, unified runtime discovery, certificate-based Zero-Trust access governance, redundant multi-path safety, two-tiered lifecycle reliability, a live AI Knowledge Graph, and native Flutter A2UI visualization**, Uli SDK delivers four transformative user benefits:
+By providing turnkey libraries for **self-configuring infrastructure, radio-adaptive large-payload transport, unified runtime discovery, Behavior Tree mission control, certificate-based Zero-Trust access governance, redundant multi-path safety, two-tiered lifecycle reliability, a live AI Knowledge Graph, and native Flutter A2UI visualization**, Uli SDK delivers five transformative user benefits:
 
-1. **Shortens Development Lifecycles by 40%+:** Engineers focus 100% on core robotics and AI algorithms instead of writing networking, serialization, and UI glue code.
-2. **Enables Universal 1-to-N Control & Human ↔ AI Handover:** A single operator unit can dynamically discover and command any authorized asset—and smoothly transfer control authority to or from autonomous AI agents at runtime.
-3. **Provides Turnkey Physical AI Grounding:** Assets automatically export semantically rich Markdown context to synthesize a live **Knowledge Graph**, enabling LLM and ReAct/MCP agents to reason over fleet capabilities, execute validated commands, and estimate mission state.
-4. **Eliminates Vendor Lock-In:** Built in alignment with the Department of Defense **Modular Open Systems Approach (MOSA)**, Uli SDK replaces rigid legacy defense protocols (such as `SAE AS4 / JAUS`) with swappable, state-machine-driven services.
+1. **Shortens Development Lifecycles by 40%+:** Engineers focus 100% on core robotics and AI algorithms instead of writing networking, packet fragmentation, serialization, and UI glue code.
+2. **Delivers Rich Media & AI Tensors Over Any Tactical Link:** Multi-buffer images, video/audio clips, 3D/AI models, and tensors are automatically packetized and reassembled across high-speed LANs and constrained tactical mesh or satcom radios.
+3. **Enables Universal 1-to-N Control, Behavior Tree Mission Control & Human ↔ AI Handover:** A single operator unit or AI agent can dynamically discover any authorized asset, command `Nav2`, `Aerostack2`, or `MoveIt 2` Behavior Tree missions (`Pause`, `Resume`, `Cancel`), and smoothly hand over authority at runtime.
+4. **Provides Turnkey Physical AI Grounding:** Assets automatically export semantically rich Markdown context to synthesize a live **Knowledge Graph**, enabling LLM and ReAct/MCP agents to reason over fleet capabilities, execute validated commands, and estimate mission state.
+5. **Eliminates Vendor Lock-In:** Built in alignment with the Department of Defense **Modular Open Systems Approach (MOSA)**, Uli SDK replaces rigid legacy defense protocols (such as `SAE AS4 / JAUS`) with swappable, state-machine-driven services.
 
 ---
 
-### **1. Dynamic, Self-Configuring 3-Tier Infrastructure**
+### **1. Dynamic, Self-Configuring Infrastructure & Radio-Adaptive Transport**
 
-#### **User Benefit: Plug-and-Play Fleet Expansion with Zero Static IP Setup**
-When a new unmanned vehicle, sensor payload, operator controller, or AI compute node is powered on, it joins active operations automatically at runtime—without static IP tables, manual routing files, or system-wide recompilation.
+#### **User Benefit: Plug-and-Play Fleet Expansion & Reliable Large-Payload Delivery Over Contested Radios**
+When a new unmanned vehicle, sensor payload, operator controller, or AI compute node is powered on, it joins active operations automatically at runtime—without static IP tables or manual routing files. Furthermore, engineering teams can transmit large binary payloads (imagery, 3D models, neural tensors) across both fast internal vehicle networks and low-bandwidth tactical radios without writing custom fragmentation or retransmission logic.
 
 #### **Technical Architecture**
 Uli SDK organizes distributed computing resources into a three-tier hierarchy addressed by a unique identifier tuple `(Subsystem ID, Node ID, Comp ID)`:
@@ -34,11 +35,19 @@ Uli SDK organizes distributed computing resources into a three-tier hierarchy ad
 * **Node:** A physical or virtual computing device within a subsystem (e.g., an NVIDIA Jetson Orin module or an `x86_64` mission computer).
 * **Component:** An application hosted on a node that packages related **Services**.
 
-Runtime connectivity is automated through three core mechanisms:
+Runtime connectivity and radio-adaptive delivery are automated through four core mechanisms:
 
 * **DHCP-Like Dynamic ID Allocation:** The SDK's **Id Allocator** service dynamically assigns unique IDs to subsystems at runtime, while each subsystem's **Subsystem Manager** allocates unique IDs to its internal nodes.
 * **High-Performance Cap'n Proto Transport & Network Partitions:** Messages are serialized with zero-copy **Cap'n Proto** schemas and transmitted over local sockets, UDP unicast, or UDP multicast. Logical network **partitions** isolate traffic so only services within the same partition communicate.
 * **Self-Learning Zero-Config Routing:** A **Node Manager** service on each node dynamically learns routes from processed traffic and forwards messages based solely on Uli identifiers, abstracting away underlying IP addresses and changing network topologies.
+* **Radio-Adaptive Large-Payload Packetization:** Messages can attach multi-buffer binary payloads—including **images**, **video/audio clips**, **3D/AI models**, and **multi-dimensional tensors**—alongside structured metadata. Payloads are automatically fragmented into MTU-safe (`1400`-byte) UDP packages and reassembled out-of-order by **PackageAssembler**. Because robotic assets typically pair a fast internal bus with a constrained external radio, **Node Manager** independently configures reassembly time-slot windows for inter-subsystem (`GLOBALLINKTYPE`) and intra-subsystem (`SUBSYSLINKTYPE`) UDP links:
+
+| Link Profile | Target Network / Radio | Effective Throughput | Reassembly Slots (Min Window) |
+| :--- | :--- | :--- | :--- |
+| `LAN` | Ethernet / Wi-Fi / 5G / Local | ≥ 10 Mbps | `8` (~6.5 s, default) |
+| `BR_MESH` | Broadband Tactical / Mesh Radio | ~1 Mbps | `10` (~8.5 s) |
+| `MR_MESH` | Mid-Rate / Multi-Hop Mesh Radio | ~256 kbps | `20` (~18.5 s) |
+| `LR_MESH` | Low-Rate Tactical / UHF / Satcom | ~64 kbps | `60` (~58.5 s) |
 
 ---
 
@@ -57,16 +66,17 @@ Above internal infrastructure services, Uli SDK elevates four primary interfaces
 
 ---
 
-### **3. Exclusive Agent Control & Seamless Human ↔ AI Handover**
+### **3. Exclusive Agent Control, Handover & Behavior Tree Mission Control**
 
-#### **User Benefit: One Controller for Any Asset & Conflict-Free Human-Machine Teaming**
-Operators no longer need a dedicated ground control station for each robot vendor. A single authorized controller—or an autonomous AI agent—can discover any asset, inspect its capabilities, acquire exclusive control, execute a mission, and hand control over to another operator or AI agent without command collisions.
+#### **User Benefit: One Controller for Any Asset, Conflict-Free Handover & Turnkey Task-Planner Execution**
+Operators no longer need a dedicated ground control station for each robot vendor. A single authorized controller—or an autonomous AI agent—can discover any asset, inspect its capabilities, acquire exclusive control, supervise complex Behavior Tree and task-planning missions (`Pause`, `Resume`, `Cancel`), and hand control over to another operator or AI agent without command collisions.
 
 #### **Technical Architecture**
-**Agents** represent the active, commandable capabilities of a robotic asset (e.g., waypoint navigation, visual target tracking, manipulator actuation).
+**Agents** represent the active, commandable capabilities of a robotic asset (e.g., waypoint navigation, aerial flight, robotic arm manipulation, visual target tracking).
 
 * **Single-Client Exclusive Control:** Through the **Agent Discovery** and **Subsystem Control** services, only one authorized client (`Operator`, `Maintainer`, or `Administrator`) can command a subsystem and its agents at any given time.
 * **Authority-Based Preemption & Handover:** Control sessions support authority levels (`1–255`), allowing a higher-authority supervisor to preempt control immediately or enabling smooth, cooperative **control handover** between human operators and AI agents.
+* **Behavior Tree & Task-Planning Mission Control:** Uli SDK **Agents** interface directly with industry-standard **Behavior Tree** and task-planning frameworks—including **Nav2** (ground navigation), **Aerostack2** (aerial autonomy), and **MoveIt Pro / MoveIt 2** (robotic manipulation)—providing built-in support for **`Pause`**, **`Resume`**, and **`Cancel`** commands during live mission execution.
 * **Standardized 6-Step Agent Control Workflow:**
   1. Request authenticated exclusive control of the target subsystem.
   2. Discover authorized agents, their capabilities, readiness, and parameter/configuration templates.
@@ -93,7 +103,7 @@ Multiple operator dashboards, mission recorders, and multimodal AI agents can co
   * **When:** Precise event timestamps and validity intervals.
   * **Where:** Geodetic or local coordinate frame location of the event.
   * **What:** Structured event type, severity, and semantic description.
-  * **Embedded Media & 3D/AI Models:** Events natively embed **images** (e.g., target snapshots, anomaly captures) and **3D/AI models** to provide immediate visual and spatial context to operators and AI agents.
+  * **Embedded Media, Models & Tensors:** Events natively embed **images** (e.g., target snapshots, anomaly captures), **video/audio clips**, **3D/AI models**, and **multi-dimensional tensors** (e.g., 3D point clouds, feature embeddings) to provide immediate visual, spatial, and machine-consumable context to operators and AI agents.
 
 ---
 
@@ -141,7 +151,7 @@ Engineering teams use automated code generation and reproducible cross-compilati
 #### **Build & Integration Toolchain**
 
 * **Automated Code Generation:** Generates concise C++ code for records, Cap'n Proto messages, state-machine services, and component applications, alongside **Python** and **Dart-FFI** bindings.
-* **Turnkey ROS & AI Ecosystem Integration:** Out-of-the-box integration with **ROS / ROS 2**, **NVIDIA Isaac ROS**, **AeroStack2**, **Physical AI**, **Simulations**, **ReAct / MCP Agents**, and **Flutter** applications.
+* **Turnkey ROS 2 & AI Ecosystem Integration:** Out-of-the-box integration with **ROS 2**, **NVIDIA Isaac ROS**, **Nav2**, **Aerostack2**, **MoveIt Pro / MoveIt 2**, **Physical AI**, **Simulations**, **ReAct / MCP Agents**, and **Flutter A2UI** applications.
 * **Cross-Platform Bazel Build System:** Fast, reproducible **Bazel** builds with seamless cross-compilation across `x86_64` and `ARM64` architectures, paired with multi-device staging and deployment scripts.
 * **AI-Assisted Development:** Built-in project skills and context allow **Google Antigravity IDE** and **Claude CLI** to assist engineers with service generation and application development.
 
@@ -149,7 +159,7 @@ Engineering teams use automated code generation and reproducible cross-compilati
 
 | OS / JetPack | Target Device | Development Host (`x86_64`) |
 | :--- | :--- | :--- |
-| **JetPack 7.2** | NVIDIA Jetson Orin Nano/NX, Thor, DGX | Ubuntu 24.04 |
+| **JetPack 7.2** | NVIDIA Jetson Orin Nano/NX, Thor | Ubuntu 24.04 |
 | **JetPack 6.2** | NVIDIA Jetson Orin Nano/NX, AGX | Ubuntu 22.04 |
 | **Ubuntu 22.04 – 24.04** | `x86_64` Systems | Ubuntu 22.04 – 24.04 |
 
@@ -164,6 +174,6 @@ Uli SDK is physically validated on **Uli Kaya**, Open Vision Technology's 3-whee
 
 ### **Conclusion**
 
-**Uli SDK** provides the complete software nervous system for next-generation autonomous fleets and Physical AI systems. By unifying self-configuring 3-tier networking, exclusive agent control with seamless handover, certificate-based 3-tier data segregation, redundant E-Stop safety, exported Markdown Knowledge Graphs, and native Flutter A2UI interfaces, Uli SDK empowers defense and commercial organizations to field intelligent, interoperable multi-domain robotics faster and with lower risk.
+**Uli SDK** provides the complete software nervous system for next-generation autonomous fleets and Physical AI systems. By unifying self-configuring 3-tier networking, radio-adaptive large-payload transport, exclusive agent control with seamless handover, Behavior Tree mission control, certificate-based 3-tier data segregation, redundant E-Stop safety, exported Markdown Knowledge Graphs, and native Flutter A2UI interfaces, Uli SDK empowers defense and commercial organizations to field intelligent, interoperable multi-domain robotics faster and with lower risk.
 
 For interactive architecture diagrams, full engineering specifications, and evaluation inquiries, visit **[ulisdk.com](https://www.ulisdk.com)** and **[ulikaya.com](https://www.ulikaya.com)**.
