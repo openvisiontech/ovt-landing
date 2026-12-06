@@ -143,7 +143,7 @@ export default function UliSdkSpotlight() {
           <div className="space-y-2 max-w-3xl">
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-secondary uppercase tracking-wider">
               <Cpu className="w-4 h-4" />
-              <span>NVIDIA JetPack 7.2 (Orin / DGX) &amp; JetPack 6.2 (Orin) Ready</span>
+              <span>NVIDIA JetPack 7.2 (Orin / Thor) &amp; JetPack 6.2 (Orin) Ready</span>
             </div>
             <h3 className="text-xl sm:text-2xl font-bold">
               Want to inspect the Uli SDK architecture diagrams and technical specifications?
