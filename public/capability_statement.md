@@ -8,7 +8,7 @@
 
 **Open Vision Technology, LLC (OVT)** delivers production-ready software infrastructure and embodied Physical AI platforms that turn isolated drones, ground vehicles, manipulators, tactical sensors, operator stations, and AI agents into unified, collaborative teams.
 
-Our flagship software product, **Uli (Unified Link Interface) SDK**, eliminates the need for defense and commercial engineering teams to build complex, non-differentiating middleware plumbing from scratch. By providing a self-configuring, **DoD MOSA-compliant** software backbone with radio-adaptive payload transport, unified discovery, Behavior Tree mission control, certificate-based Zero-Trust access governance, redundant safety, and an AI Knowledge Layer, **Uli SDK** enables customers to **shorten development lifecycles, reduce integration and field risk, eliminate vendor lock-in, and deploy human-machine teaming at the tactical edge**.
+Our flagship software product, **Uli (Unified Link Interface) SDK**, builds upon battle-tested **SAE AS4-C** and **U.S. Army Interoperability Profiles (IOP)** architectural principles—modernized for the Physical AI era—to eliminate the need for defense and commercial engineering teams to build complex, non-differentiating middleware plumbing from scratch. By providing a self-configuring, **DoD MOSA-compliant** software backbone with radio-adaptive payload transport, unified discovery, Behavior Tree mission control, certificate-based Zero-Trust access governance, redundant safety, and an AI Knowledge Layer, **Uli SDK** enables customers to **shorten development lifecycles, reduce integration and field risk, eliminate vendor lock-in, and deploy human-machine teaming at the tactical edge**.
 
 ---
 
@@ -43,15 +43,15 @@ Our flagship software product, **Uli (Unified Link Interface) SDK**, eliminates 
   * **Uli SDK Technology:** Auto-generates **Python** and native **Dart-FFI** bindings for out-of-the-box integration with **ROS 2**, **NVIDIA Isaac ROS**, **AI Agents**, **Simulations**, and **Flutter A2UI**—using embedded context metadata to dynamically render live video, 3D point clouds, occupancy grids, and agent controls.
 
 * **Vendor-Neutral MOSA Modularity, Zero-Trust Security & Redundant Safety:**
-  * **Customer Benefit:** Eliminate vendor lock-in with swappable capabilities while protecting high-value physical assets and sensitive intelligence in contested or safety-critical environments with no single point of failure.
-  * **Uli SDK Technology:** Adheres to the **DoD Modular Open Systems Approach (MOSA)** via formal state-machine services (`Service Register` & `Status Reporter`). Enforces **certificate validation before access**—segregating shared data into **`Classified`**, **`Controlled`**, and **`Unclassified`** tiers based on client certificates—paired with redundant multi-path **Emergency Stop (E-Stop)** propagation (`Safety Client`, `Safety`, `Subsystem State Client`) and **Two-Tiered Lifecycle Reliability**.
+  * **Customer Benefit:** Eliminate vendor lock-in with swappable capabilities grounded in proven defense unmanned standards while protecting high-value physical assets and sensitive intelligence in contested environments with no single point of failure.
+  * **Uli SDK Technology:** Carries forward proven **SAE AS4-C** and **U.S. Army IOP** architectural discipline in full alignment with the **DoD Modular Open Systems Approach (MOSA)** via formal state-machine services (`Service Register` & `Status Reporter`). Enforces **certificate validation before access**—segregating shared data into **`Classified`**, **`Controlled`**, and **`Unclassified`** tiers based on client certificates—paired with redundant multi-path **Emergency Stop (E-Stop)** propagation (`Safety Client`, `Safety`, `Subsystem State Client`) and **Two-Tiered Lifecycle Reliability**.
 
 ---
 
 #### **Key Differentiators**
 
 * **40%+ Faster Multi-Domain Integration:** Automated code generation (C++, Python, and Dart-FFI bindings), mandatory self-describing services (`Service Register` and `Status Reporter`), and cross-platform **Bazel** builds drastically reduce onboarding time for new sensors, payloads, and robotic platforms.
-* **True DoD MOSA Alignment & Legacy Protocol Replacement:** Replaces brittle, heavyweight legacy defense protocols (such as `SAE AS4 / JAUS`) with a modern, modular state-machine service architecture that prevents vendor lock-in and simplifies capability upgrades.
+* **SAE AS4-C & U.S. Army IOP Heritage, Modernized for DoD MOSA:** Evolves the proven multi-vendor C2 governance, `Subsystem → Node → Component` hierarchy, and formal state-machine rigor of **SAE AS4-C** and **U.S. Army IOP** for modern **Cap'n Proto**, **ROS 2**, and **Agentic AI**—eliminating legacy protocol bloat and preventing vendor lock-in.
 * **Out-of-the-Box ROS 2, Autonomy Planners & Edge AI Interoperability:** Seamlessly bridges **ROS / ROS 2**, **NVIDIA Isaac ROS**, **Nav2**, **Aerostack2**, **MoveIt Pro / MoveIt 2**, **Physical AI**, **Simulations**, and **ReAct / MCP Agents** across **NVIDIA JetPack 7.2** (Jetson Orin Nano/NX, Thor), **JetPack 6.2** (Jetson Orin Nano/NX, AGX), and `x86_64` Linux hosts.
 * **Streamlined Federal Procurement:** As an SBA-certified **EDWOSB** and **WOSB**, Open Vision Technology offers federal agencies and defense primes agile set-aside and sole-source contracting pathways.
 
@@ -65,7 +65,7 @@ Our flagship software product, **Uli (Unified Link Interface) SDK**, eliminates 
   * Designed, built, and deployed **Uli Kaya**, a dual **NVIDIA Jetson Orin Nano** 3-wheel omnidirectional robot architected as a 2-node Uli SDK subsystem (AI/Vision Computer + Real-Time Navigation & Control Computer).
   * Demonstrates hardware-accelerated **NVIDIA Isaac ROS** visual perception, 60 FPS dynamic target tracking and robotic soccer actuation, an offline **Gemma 4 LLM** voice concierge, and zero-RViz real-time telemetry streaming over Uli SDK.
 * **DoD Programs of Record (PoR) C2 & Interoperability Experience:**
-  * Served as a specialized software subcontractor to major defense primes on multiple U.S. Department of Defense **Programs of Record (PoR)**, delivering mission-critical Command and Control (C2) and unmanned systems software across **SAE AS4 (JAUS)**, **SAE J1939**, **OMG DDS**, and **ROS / ROS 2** environments.
+  * Served as a specialized software subcontractor to major defense primes on multiple U.S. Department of Defense **Programs of Record (PoR)**, delivering mission-critical Command and Control (C2) and unmanned systems software across **SAE AS4 / AS4-C (JAUS)**, **U.S. Army IOP**, **SAE J1939**, **OMG DDS**, and **ROS / ROS 2** environments.
 
 ---
 

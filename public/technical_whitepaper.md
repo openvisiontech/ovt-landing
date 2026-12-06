@@ -11,7 +11,7 @@
 
 Modern autonomous operations require heterogeneous physical assets—**drones, autonomous ground vehicles (UGVs), robot arms, industrial process tools, tactical sensors, operator control units, data viewers, and AI agents**—to collaborate seamlessly in dynamic environments. Yet engineering teams routinely spend months building and debugging non-differentiating middleware plumbing: custom networking, brittle point-to-point protocol bridges, ad-hoc telemetry viewers, and bespoke safety interlocks.
 
-**Uli (Unified Link Interface) SDK** eliminates this bottleneck. Uli SDK is a production-ready suite of software libraries that implements a modular, runtime-adaptive software architecture connecting physical robotic assets, human operators, and modern Agentic AI ecosystems.
+**Uli (Unified Link Interface) SDK** eliminates this bottleneck. Grounded in the battle-tested architectural foundations of **SAE AS4-C** and **U.S. Army Interoperability Profiles (IOP)**—and modernized from the ground up for Physical AI—Uli SDK is a production-ready suite of software libraries that implements a modular, runtime-adaptive software architecture connecting physical robotic assets, human operators, and modern Agentic AI ecosystems.
 
 By providing turnkey libraries for **self-configuring infrastructure, radio-adaptive large-payload transport, unified runtime discovery, Behavior Tree mission control, certificate-based Zero-Trust access governance, redundant multi-path safety, two-tiered lifecycle reliability, a live AI Knowledge Graph, and native Flutter A2UI visualization**, Uli SDK delivers five transformative user benefits:
 
@@ -19,7 +19,7 @@ By providing turnkey libraries for **self-configuring infrastructure, radio-adap
 2. **Delivers Rich Media & AI Tensors Over Any Tactical Link:** Multi-buffer images, video/audio clips, 3D/AI models, and tensors are automatically packetized and reassembled across high-speed LANs and constrained tactical mesh or satcom radios.
 3. **Enables Universal 1-to-N Control, Behavior Tree Mission Control & Human ↔ AI Handover:** A single operator unit or AI agent can dynamically discover any authorized asset, command `Nav2`, `Aerostack2`, or `MoveIt 2` Behavior Tree missions (`Pause`, `Resume`, `Cancel`), and smoothly hand over authority at runtime.
 4. **Provides Turnkey Physical AI Grounding:** Assets automatically export semantically rich Markdown context to synthesize a live **Knowledge Graph**, enabling LLM and ReAct/MCP agents to reason over fleet capabilities, execute validated commands, and estimate mission state.
-5. **Eliminates Vendor Lock-In:** Built in alignment with the Department of Defense **Modular Open Systems Approach (MOSA)**, Uli SDK replaces rigid legacy defense protocols (such as `SAE AS4 / JAUS`) with swappable, state-machine-driven services.
+5. **Eliminates Vendor Lock-In with Proven Defense Lineage:** Grounded in **SAE AS4-C** and **U.S. Army IOP** architectural principles and aligned with the Department of Defense **Modular Open Systems Approach (MOSA)**, Uli SDK delivers formal state-machine rigor and swappable multi-vendor interoperability without legacy protocol bloat.
 
 ---
 
@@ -51,13 +51,13 @@ Runtime connectivity and radio-adaptive delivery are automated through four core
 
 ---
 
-### **2. Modular State-Machine Services & DoD MOSA Interoperability**
+### **2. Modular State-Machine Services, SAE AS4-C / Army IOP Lineage & DoD MOSA**
 
-#### **User Benefit: Rapid Capability Upgrades & Multi-Vendor Interoperability**
-System integrators can insert new payloads, swap autonomy stacks, or bridge third-party hardware without breaking existing mission software.
+#### **User Benefit: Battle-Tested Unmanned C2 Rigor Without Legacy Protocol Bloat**
+System integrators gain the proven multi-vendor C2 governance, authority preemption, and safety determinism established by **SAE AS4-C** and **U.S. Army IOP**—modernized for zero-copy **Cap'n Proto** messaging, **ROS 2** autonomy, and **Agentic AI** so teams can insert new payloads or swap autonomy stacks without breaking existing mission software.
 
 #### **Technical Architecture**
-A **Service** is the fundamental building block of Uli SDK. Every service is formally specified by its input/output messages, internal events, governing state machine, and configurable parameters. To guarantee system-wide discoverability and observability, every Component implements two mandatory services:
+Carrying forward the hierarchical discipline (`Subsystem → Node → Component → Service`) and formal state-machine rigor of **SAE AS4-C** and **U.S. Army IOP** in full alignment with **DoD MOSA**, a **Service** is the fundamental building block of Uli SDK. Every service is formally specified by its input/output messages, internal events, governing state machine, and configurable parameters. To guarantee system-wide discoverability and observability, every Component implements two mandatory services:
 
 * **Service Register:** Enables dynamic runtime discovery so other services and clients locate and interact with the component automatically.
 * **Status Reporter:** Provides a standardized interface for reporting the component's operational state, health status, and semantic context.
@@ -174,6 +174,6 @@ Uli SDK is physically validated on **Uli Kaya**, Open Vision Technology's 3-whee
 
 ### **Conclusion**
 
-**Uli SDK** provides the complete software nervous system for next-generation autonomous fleets and Physical AI systems. By unifying self-configuring 3-tier networking, radio-adaptive large-payload transport, exclusive agent control with seamless handover, Behavior Tree mission control, certificate-based 3-tier data segregation, redundant E-Stop safety, exported Markdown Knowledge Graphs, and native Flutter A2UI interfaces, Uli SDK empowers defense and commercial organizations to field intelligent, interoperable multi-domain robotics faster and with lower risk.
+**Uli SDK** provides the complete software nervous system for next-generation autonomous fleets and Physical AI systems. By evolving proven **SAE AS4-C** and **U.S. Army IOP** architectural principles into a modern, **DoD MOSA-compliant** fabric—unifying self-configuring 3-tier networking, radio-adaptive large-payload transport, exclusive agent control with seamless handover, Behavior Tree mission control, certificate-based 3-tier data segregation, redundant E-Stop safety, exported Markdown Knowledge Graphs, and native Flutter A2UI interfaces—Uli SDK empowers defense and commercial organizations to field intelligent, interoperable multi-domain robotics faster and with lower risk.
 
 For interactive architecture diagrams, full engineering specifications, and evaluation inquiries, visit **[ulisdk.com](https://www.ulisdk.com)** and **[ulikaya.com](https://www.ulikaya.com)**.
