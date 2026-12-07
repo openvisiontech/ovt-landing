@@ -57,16 +57,16 @@ export default function Hero() {
           >
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold tracking-wider uppercase text-secondary mb-5">
               <Sparkles className="w-3.5 h-3.5 text-accent" />
-              Open Vision Technology, LLC &bull; Product Showcase
+              Open Vision Technology, LLC &bull; Common Controller &amp; Agentic AI
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12] mb-5">
-              Where Physical Robotics Meets{' '}
+              Next-Gen Common Controller Architecture.{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-secondary via-cyan-300 to-accent">
-                Agentic AI.
+                Extended for Agentic AI.
               </span>
             </h1>
             <p className="text-base sm:text-lg md:text-xl text-slate-300 leading-relaxed max-w-3xl mx-auto">
-              Open Vision Technology builds the self-configuring software backbone and embodied Physical AI platforms that turn isolated sensors, drones, and mobile robots into unified, intelligent, and interactive teams.
+              Open Vision Technology answers the U.S. Army and multi-domain Common Controller challenge—delivering an <strong className="text-white">SAE AS4-C &amp; Army IOP</strong>-grounded software backbone (<strong className="text-secondary">Uli SDK</strong>) with a <strong className="text-white">dynamically built AI Knowledge Layer</strong> that unites multi-vendor drones, ground vehicles, sensors, operators, and AI agents into unified, collaborative teams.
             </p>
           </motion.div>
 
@@ -127,10 +127,10 @@ export default function Hero() {
               </div>
 
               <h2 className="text-2xl sm:text-3xl font-bold text-white mb-2.5 leading-snug">
-                Uli SDK: Universal Robotics &amp; Agentic AI Backbone
+                Uli SDK: Common Controller &amp; Agentic AI Backbone
               </h2>
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-5">
-                One dynamic self-discovery network where every robot, drone, and sensor is automatically connected, commandable from a single controller, and fused into a live AI Knowledge Graph.
+                Grounded in <strong className="text-white">SAE AS4-C</strong> and <strong className="text-white">U.S. Army IOP</strong> principles and extended for Agentic AI—one self-configuring, radio-adaptive network where every robot, drone, and sensor is commandable from a single universal controller or AI agent.
               </p>
 
               {/* Key Teaser Bullets */}
@@ -138,7 +138,7 @@ export default function Hero() {
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-secondary shrink-0 mt-0.5" />
                   <span>
-                    <strong className="text-white">1-to-N Control &amp; Human ↔ AI Handover:</strong> Switch between assets or transfer control to onboard autonomy in real time.
+                    <strong className="text-white">Common Controller &amp; Human ↔ AI Handover:</strong> Universal 1-to-N asset control, ROS 2 Behavior Tree mission control, and seamless authority handover.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
@@ -188,7 +188,7 @@ export default function Hero() {
               <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/15 border border-accent/40 text-accent text-xs font-bold uppercase tracking-wider">
                   <Bot className="w-3.5 h-3.5" />
-                  Flagship Robot &bull; Uli Kaya
+                  Uli SDK Demo Platform &bull; Uli Kaya
                 </span>
                 <a
                   href="https://www.ulikaya.com"
@@ -207,10 +207,10 @@ export default function Hero() {
               </div>
 
               <h2 className="text-2xl sm:text-3xl font-bold text-white mb-2.5 leading-snug">
-                Uli Kaya: Embodied Gemma 4 Concierge &amp; Soccer Robot
+                Uli Kaya: Live Uli SDK Demo — Gemma 4 Concierge &amp; Soccer Robot
               </h2>
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-5">
-                Powered by dual NVIDIA Jetson Orin Nano computers, Uli Kaya brings Uli SDK and NVIDIA Isaac ROS to life—conversing with customers offline via Gemma 4 and chasing balls in robotic soccer matches.
+                A dual NVIDIA Jetson Orin Nano demonstration platform built to showcase Uli SDK and NVIDIA Isaac ROS in action—conversing with visitors offline via Gemma 4 and chasing balls in robotic soccer matches.
               </p>
 
               {/* Key Teaser Bullets */}
